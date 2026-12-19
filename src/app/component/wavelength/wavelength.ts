@@ -27,8 +27,8 @@ export class Wavelength implements OnInit {
     config = inject(ConfigService).config;
     value: number = 0;
     disabled: boolean = true;
-    min: number = -5;
-    max: number = 5;
+    min: number = -0;
+    max: number = 10;
     prompt: string[] = [];
     step: number = 1;
     hint: string = "";
