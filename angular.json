@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "cube-stats": {
+    "manawave": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "cube-stats:build:production"
+              "buildTarget": "manawave:build:production"
             },
             "development": {
-              "buildTarget": "cube-stats:build:development"
+              "buildTarget": "manawave:build:development"
             }
           },
           "defaultConfiguration": "development"
