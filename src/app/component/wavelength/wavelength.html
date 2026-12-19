@@ -1,3 +1,77 @@
-<div>
-    Wavelength Component
+<div class="flex justify-center">
+    <div class="w-lg m-2 ">
+
+        <p-panel>
+            Manawave c'est simplement le jeu "wavelength" mais le indices doivent être forcément des cartes ou des mots
+            venant de Magic the Gathering.
+            <p-divider />
+
+            <div>
+
+
+
+
+
+                @if(readonly){
+
+                <h2 class="mb-2">Devinez la position de l'indice:</h2>
+                <div class="mb-6 w-full max-w">
+                    <p-inputgroup class="w-full max-w">
+                        <p-message severity="warn" size="large">
+                            {{prompt[0]}}
+                        </p-message>
+                        <input pInputText [(ngModel)]="hint" placeholder="Entrez votre indice" [readonly]="readonly"
+                            variant="filled" pSize="large" />
+                        <p-message severity="success" size="large">
+                            {{prompt[1]}}
+                        </p-message>
+                    </p-inputgroup>
+
+
+                </div>
+
+                <div class="flex mb-2 gap-2 ">
+                    <button class="" pButton type="button" severity="secondary" (click)="cancel()">Annuler
+                        <svg data-p-icon="refresh"></svg></button>
+                    <button class="" pButton type="button" severity="secondary" (click)="resetAll()">Nouvelle partie
+                        <svg data-p-icon="refresh"></svg></button>
+                </div>
+                }@else{
+
+                @if(prompt.length > 0){
+                <div class="flex justify-between mb-3">
+                    <div class="left">{{prompt[0]}}</div>
+                    <div class="right">{{prompt[1]}}</div>
+
+                </div>
+                }
+
+                <p-slider class="mb-2" [(ngModel)]="value" [step]="step" [min]="min" [max]="max"
+                    [disabled]="disabled"></p-slider>
+                <p-inputgroup>
+
+                    <button class="mb-2" pButton type="button" severity="secondary" (click)="randomizeBoth()">Changer le
+                        thème <svg data-p-icon="refresh"></svg></button>
+                    <input pInputText [(ngModel)]="hint" placeholder="Entrez votre indice" [readonly]="readonly" />
+                    <button class="mb-2" pButton type="button" (click)="valider()" [disabled]="readonly">Valider <svg
+                            data-p-icon="search"></svg></button>
+                </p-inputgroup>
+                }
+
+
+            </div>
+
+            <p-divider />
+            <h3 class="text-lg text-gray-500 mb-2">Comment jouer ?</h3>
+            <ol>
+                <li>Le meneur choisit un thème aléatoirement via le bouton "Changer le thème".</li>
+                <li>Le curseur est positionné aléatoirement entre -10 et 10.</li>
+                <li>Le meneur donne un indice qui permet de situer le curseur sur l'échelle.</li>
+                <li><b>Attention, dans cette
+                        version l'indice doit être forcément une carte ou un mot venant de Magic the Gathering.</b></li>
+                <li>Le meneur clique sur valider, ça va cacher le curseur, et copier l'image dans votre presse papier.
+                    Vous pouvez alors partager l'image avec les joueurs</li>
+            </ol>
+        </p-panel>
+    </div>
 </div>
