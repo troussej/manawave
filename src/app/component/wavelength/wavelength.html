@@ -23,13 +23,14 @@
                     <h2 class="mb-2">Devinez la position de l'indice:</h2>
                     <div class="mb-6 w-full max-w">
                         <p-inputgroup class="w-full max-w">
-                            <p-message severity="warn" size="large">
-                                << ({{min}}) {{prompt[0]}} </p-message>
-                                    <input style="text-align: center" pInputText [(ngModel)]="hint"
-                                        placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
-                                    <p-message severity="success" size="large">
-                                        {{prompt[1]}} ({{max}}) >>
-                                    </p-message>
+                            <p-message severity="warn">
+                                ({{min}}) {{prompt[0]}} </p-message>
+
+                            <div class="text-center bg-gray-700">{{hint}}</div>
+
+                            <p-message severity="success">
+                                {{prompt[1]}} ({{max}})
+                            </p-message>
                         </p-inputgroup>
 
                     </div>
@@ -51,11 +52,11 @@
 
                 <p-inputgroup class="w-full max-w mb-2">
                     <p-message severity="warn">
-                        << ({{min}}) {{prompt[0]}} </p-message>
-                            <input style="text-align: center" pInputText placeholder="" disabled variant="filled" />
-                            <p-message severity="success">
-                                {{prompt[1]}} ({{max}}) >>
-                            </p-message>
+                        ({{min}}) {{prompt[0]}} </p-message>
+                    <div class="text-center bg-gray-700 p-1 min-w-[150px]">???</div>
+                    <p-message severity="success">
+                        {{prompt[1]}} ({{max}})
+                    </p-message>
                 </p-inputgroup>
                 Position : {{value}}
                 <p-slider class="mb-2" [(ngModel)]="value" [step]="step" [min]="min" [max]="max"
@@ -73,13 +74,12 @@
                 @if(mode === 'reveal'){
                 <div class="mb-6 w-full max-w">
                     <p-inputgroup class="w-full max-w">
-                        <p-message severity="warn" size="large">
-                            << ({{min}}) {{prompt[0]}} </p-message>
-                                <input style="text-align: center" pInputText [(ngModel)]="hint"
-                                    placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
-                                <p-message severity="success" size="large">
-                                    {{prompt[1]}} ({{max}}) >>
-                                </p-message>
+                        <p-message severity="warn">
+                            ({{min}}) {{prompt[0]}} </p-message>
+                        <div class="text-center bg-gray-700 p-1 min-w-[150px]">{{hint}}</div>
+                        <p-message severity="success">
+                            {{prompt[1]}} ({{max}})
+                        </p-message>
                     </p-inputgroup>
 
 
