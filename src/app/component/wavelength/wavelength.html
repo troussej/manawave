@@ -12,31 +12,34 @@
 
 
 
-                @if(readonly){
+                @if(mode === 'guess'){
 
                 <h2 class="mb-2">Devinez la position de l'indice:</h2>
                 <div class="mb-6 w-full max-w">
                     <p-inputgroup class="w-full max-w">
                         <p-message severity="warn" size="large">
-                            {{prompt[0]}}
-                        </p-message>
-                        <input pInputText [(ngModel)]="hint" placeholder="Entrez votre indice" [readonly]="readonly"
-                            variant="filled" pSize="large" />
-                        <p-message severity="success" size="large">
-                            {{prompt[1]}}
-                        </p-message>
+                            << {{prompt[0]}} </p-message>
+                                <input style="text-align: center" pInputText [(ngModel)]="hint"
+                                    placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
+                                <p-message severity="success" size="large">
+                                    {{prompt[1]}} >>
+                                </p-message>
                     </p-inputgroup>
 
 
                 </div>
 
-                <div class="flex mb-2 gap-2 ">
+                <div class="flex justify-evenly mb-2 gap-2 ">
                     <button class="" pButton type="button" severity="secondary" (click)="cancel()">Annuler
-                        <svg data-p-icon="refresh"></svg></button>
+                        <svg data-p-icon="times-circle"></svg></button>
+                    <button class="" pButton type="button" severity="success" (click)="reveal()">Révéler
+                        <svg data-p-icon="check"></svg></button>
                     <button class="" pButton type="button" severity="secondary" (click)="resetAll()">Nouvelle partie
                         <svg data-p-icon="refresh"></svg></button>
                 </div>
-                }@else{
+                }
+
+                @if(mode === 'input'){
 
                 @if(prompt.length > 0){
                 <div class="flex justify-between mb-3">
@@ -52,10 +55,38 @@
 
                     <button class="mb-2" pButton type="button" severity="secondary" (click)="randomizeBoth()">Changer le
                         thème <svg data-p-icon="refresh"></svg></button>
-                    <input pInputText [(ngModel)]="hint" placeholder="Entrez votre indice" [readonly]="readonly" />
-                    <button class="mb-2" pButton type="button" (click)="valider()" [disabled]="readonly">Valider <svg
-                            data-p-icon="search"></svg></button>
+                    <input pInputText [(ngModel)]="hint" placeholder="Entrez votre indice" />
+                    <button class="mb-2" pButton type="button" (click)="valider()">Valider <svg
+                            data-p-icon="check"></svg></button>
                 </p-inputgroup>
+                }
+
+                @if(mode === 'reveal'){
+                <div class="mb-6 w-full max-w">
+                    <p-inputgroup class="w-full max-w">
+                        <p-message severity="warn" size="large">
+                            << {{prompt[0]}} </p-message>
+                                <input style="text-align: center" pInputText [(ngModel)]="hint"
+                                    placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
+                                <p-message severity="success" size="large">
+                                    {{prompt[1]}} >>
+                                </p-message>
+                    </p-inputgroup>
+
+
+                </div>
+                Valeur: {{value}}
+                <p-slider class="mb-2" [(ngModel)]="value" [step]="step" [min]="min" [max]="max"
+                    [disabled]="disabled"></p-slider>
+
+                <div class="flex justify-evenly mb-2 gap-2 ">
+                    <button class="" pButton type="button" severity="secondary" (click)="valider()">Cacher
+                        <svg data-p-icon="times-circle"></svg></button>
+
+                    <button class="" pButton type="button" severity="secondary" (click)="resetAll()">Nouvelle partie
+                        <svg data-p-icon="refresh"></svg></button>
+                </div>
+
                 }
 
 
@@ -71,6 +102,10 @@
                         version l'indice doit être forcément une carte ou un mot venant de Magic the Gathering.</b></li>
                 <li>Le meneur clique sur valider, ça va cacher le curseur, et copier l'image dans votre presse papier.
                     Vous pouvez alors partager l'image avec les joueurs</li>
+                <li>Le joueurs doivent deviner la position du curseur en fonction de l'indice donné par le meneur et
+                    donnent une valeur entre -10 (gauche) et 10 (droite).</li>
+                <li>La/Les personnes les plus proches de la valeur correcte remportent la manche. L'une d'elles devient
+                    le nouveau meneur</li>
             </ol>
         </p-panel>
     </div>

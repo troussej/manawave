@@ -10,11 +10,13 @@ import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { Search } from '@primeicons/angular/search';
 import { Refresh } from '@primeicons/angular/refresh';
+import { TimesCircle } from '@primeicons/angular/times-circle';
+import { Check } from '@primeicons/angular/check';
 import { MessageModule } from 'primeng/message';
 @Component({
     imports: [PanelModule, DividerModule, SliderModule, FormsModule,
         ButtonDirective, InputTextModule, InputGroupModule, InputGroupAddonModule,
-        MessageModule, Search, Refresh],
+        MessageModule, Search, Refresh, TimesCircle, Check],
     selector: 'app-wavelength',
     styleUrl: './wavelength.css',
     templateUrl: './wavelength.html',
@@ -28,14 +30,18 @@ export class Wavelength implements OnInit {
     prompt: string[] = [];
     step: number = 1;
     hint: string = "";
-    readonly: boolean = false;
+    mode: 'input' | 'guess' | 'reveal' = 'input';
 
     public valider(): void {
-        this.readonly = true;
+        this.mode = 'guess';
     }
 
     public cancel(): void {
-        this.readonly = false;
+        this.mode = 'input';
+    }
+
+    public reveal(): void {
+        this.mode = 'reveal';
     }
 
     ngOnInit(): void {
@@ -58,7 +64,7 @@ export class Wavelength implements OnInit {
     }
 
     public resetAll(): void {
-        this.readonly = false;
+        this.mode = 'input';
         this.hint = "";
         this.randomizeBoth();
     }
