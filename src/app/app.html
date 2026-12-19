@@ -1,0 +1,20 @@
+<div class="">
+
+  <div class="m-2">
+    <p-menubar [model]="menuData">
+      <ng-template #start>
+        <i class="pi pi-wave-pulse m-1 text-2xl"></i>
+        <a [routerLink]="['/']" class="flex items-center gap-2">
+
+          <span>MANAWAVE</span>
+        </a>
+      </ng-template>
+
+    </p-menubar>
+  </div>
+
+
+  <router-outlet />
+
+
+</div>
