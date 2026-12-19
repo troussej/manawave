@@ -13,6 +13,8 @@ import { Refresh } from '@primeicons/angular/refresh';
 import { TimesCircle } from '@primeicons/angular/times-circle';
 import { Check } from '@primeicons/angular/check';
 import { MessageModule } from 'primeng/message';
+// import html2canvas from 'html2canvas';
+
 @Component({
     imports: [PanelModule, DividerModule, SliderModule, FormsModule,
         ButtonDirective, InputTextModule, InputGroupModule, InputGroupAddonModule,
@@ -34,6 +36,7 @@ export class Wavelength implements OnInit {
 
     public valider(): void {
         this.mode = 'guess';
+
     }
 
     public cancel(): void {
@@ -68,4 +71,14 @@ export class Wavelength implements OnInit {
         this.hint = "";
         this.randomizeBoth();
     }
+
+    // public screenshot(): void {
+    //     const element = document.body;
+    //     html2canvas(document.querySelector("#guess")!).then(canvas => {
+    //         const link = document.createElement('a');
+    //         link.download = 'screenshot.png';
+    //         link.href = canvas.toDataURL();
+    //         link.click();
+    //     });
+    // }
 }

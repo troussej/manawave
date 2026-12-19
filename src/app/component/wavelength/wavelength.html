@@ -13,25 +13,28 @@
 
 
                 @if(mode === 'guess'){
+                <div id="guess">
 
-                <h2 class="mb-2">Devinez la position de l'indice:</h2>
-                <div class="mb-6 w-full max-w">
-                    <p-inputgroup class="w-full max-w">
-                        <p-message severity="warn" size="large">
-                            << {{prompt[0]}} </p-message>
-                                <input style="text-align: center" pInputText [(ngModel)]="hint"
-                                    placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
-                                <p-message severity="success" size="large">
-                                    {{prompt[1]}} >>
-                                </p-message>
-                    </p-inputgroup>
+                    <h2 class="mb-2">Devinez la position de l'indice:</h2>
+                    <div class="mb-6 w-full max-w">
+                        <p-inputgroup class="w-full max-w">
+                            <p-message severity="warn" size="large">
+                                << {{prompt[0]}} </p-message>
+                                    <input style="text-align: center" pInputText [(ngModel)]="hint"
+                                        placeholder="Entrez votre indice" disabled variant="filled" pSize="large" />
+                                    <p-message severity="success" size="large">
+                                        {{prompt[1]}} >>
+                                    </p-message>
+                        </p-inputgroup>
 
+                    </div>
 
                 </div>
 
                 <div class="flex justify-evenly mb-2 gap-2 ">
                     <button class="" pButton type="button" severity="secondary" (click)="cancel()">Annuler
                         <svg data-p-icon="times-circle"></svg></button>
+
                     <button class="" pButton type="button" severity="success" (click)="reveal()">Révéler
                         <svg data-p-icon="check"></svg></button>
                     <button class="" pButton type="button" severity="secondary" (click)="resetAll()">Nouvelle partie
@@ -75,7 +78,7 @@
 
 
                 </div>
-                Valeur: {{value}}
+                Position: {{value}}
                 <p-slider class="mb-2" [(ngModel)]="value" [step]="step" [min]="min" [max]="max"
                     [disabled]="disabled"></p-slider>
 
@@ -94,19 +97,22 @@
 
             <p-divider />
             <h3 class="text-lg text-gray-500 mb-2">Comment jouer ?</h3>
-            <ol>
+            <ul class='list-outside list-decimal ml-6'>
                 <li>Le meneur choisit un thème aléatoirement via le bouton "Changer le thème".</li>
                 <li>Le curseur est positionné aléatoirement entre -10 et 10.</li>
                 <li>Le meneur donne un indice qui permet de situer le curseur sur l'échelle.</li>
                 <li><b>Attention, dans cette
                         version l'indice doit être forcément une carte ou un mot venant de Magic the Gathering.</b></li>
-                <li>Le meneur clique sur valider, ça va cacher le curseur, et copier l'image dans votre presse papier.
-                    Vous pouvez alors partager l'image avec les joueurs</li>
+                <li class="my-2"><img src="img/input.png" alt="Exemple de devinette" /></li>
+                <li>Le meneur clique sur valider, ça va cacher le curseur.
+                    Vous pouvez alors partager l'image avec les joueurs (faites un screenshot).</li>
+                <li class="my-2"><img src="img/guess.png" alt="Exemple de devinette" /></li>
                 <li>Le joueurs doivent deviner la position du curseur en fonction de l'indice donné par le meneur et
                     donnent une valeur entre -10 (gauche) et 10 (droite).</li>
+                <li class="my-2"><img src="img/reveal.png" alt="Exemple de résultat" /></li>
                 <li>La/Les personnes les plus proches de la valeur correcte remportent la manche. L'une d'elles devient
                     le nouveau meneur</li>
-            </ol>
+            </ul>
         </p-panel>
     </div>
 </div>
