@@ -8,8 +8,11 @@ export class ConfigService {
         prompts: [
             ["Overrated", "Underrated"],
             ["Overpowered", "Underpowered"],
+            ["Bad keyword", "Good keyword"],
+            ["Simple rule", "Complex rule"],
             ["Staple", "Stinker"],
             ["Expensive", "Cheap"],
+            ["Underpriced", "Overpriced"],
             ["Early-game card", "Late-game card"],
             ["Mana efficient", "Mana hungry"],
             ["Simple card", "Complicated card"],
